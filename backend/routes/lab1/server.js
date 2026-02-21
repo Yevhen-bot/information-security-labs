@@ -1,14 +1,17 @@
 const express = require('express');
 const router = express.Router();
+const RNG = require('./rng');
 
-router.post('/generate', (req, res) => {
+const rng = new RNG();
+
+router.post('/generate', async (req, res) => {
     try {
         const { amount } = req.body;
         if (!amount || amount <= 0) {
             return res.status(400).json({ error: "Amount must be positive" });
         }
 
-        const { results } = rng.generate(amount);
+        const results = await rng.generate(amount);
         res.json({
             message: "Sequence created successfully",
             data: results,
