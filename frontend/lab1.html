@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна 1 - Генерація випадкової послідовності</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="lab-container">
+            <div class="lab-header">
+                <h1>Лабораторна 1</h1>
+                <a href="/" class="back-btn">Назад</a>
+            </div>
+            
+            <div class="input-group">
+                <label for="amount">Кількість чисел:</label>
+                <input type="number" id="amount" min="1" value="10" placeholder="Введіть ціле число">
+            </div>
+            
+            <div class="btn-group">
+                <button id="generateBtn" class="action-btn">Створити послідовність</button>
+                <button id="copyBtn" class="action-btn copy-btn">Копіювати</button>
+            </div>
+            
+            <div class="result-section">
+                <h3>Результат:</h3>
+                <div id="resultData" class="result-data">Послідовність ще не згенерована</div>
+                <div id="piValue" class="pi-value"></div>
+                <div id="error" class="error"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="/js/lab1.js"></script>
+</body>
+</html>
