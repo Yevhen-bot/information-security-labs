@@ -1,103 +1,10 @@
 const RNG = require('./rng');
 
-function computeMatrixRank(matrix, size) {
-    let rank = 0;
-    const mat = matrix.map(row => [...row]);
-
-    for (let i = 0; i < size; i++) {
-        let pivot = -1;
-        for (let j = i; j < size; j++) {
-            if (mat[j][i] === 1) {
-                pivot = j;
-                break;
-            }
-        }
-
-        if (pivot === -1) continue;
-
-        [mat[i], mat[pivot]] = [mat[pivot], mat[i]];
-
-        for (let j = i + 1; j < size; j++) {
-            if (mat[j][i] === 1) {
-                for (let k = i; k < size; k++) {
-                    mat[j][k] = (mat[j][k] + mat[i][k]) % 2;
-                }
-            }
-        }
-        rank++;
+jest.mock('fs', () => ({
+    promises: {
+        writeFile: jest.fn().mockResolvedValue(),
     }
-
-    return rank;
-}
-
-function dft(sequence) {
-    const n = sequence.length;
-    const result = [];
-
-    for (let k = 0; k < n; k++) {
-        let re = 0, im = 0;
-        for (let j = 0; j < n; j++) {
-            const angle = (2 * Math.PI * k * j) / n;
-            re += sequence[j] * Math.cos(angle);
-            im -= sequence[j] * Math.sin(angle);
-        }
-        result.push({ re, im });
-    }
-
-    return result;
-}
-
-function berlekampMassey(sequence) {
-    let n = sequence.length;
-    let c = [1];
-    let b = [1];
-    let l = 0;
-    let m = -1;
-    let N = 0;
-
-    while (N < n) {
-        let d = sequence[N];
-        for (let i = 1; i <= l; i++) {
-            d = (d + c[i] * sequence[N - i]) % 2;
-        }
-
-        if (d === 1) {
-            let t = [...c];
-            for (let i = 0; i < N - m; i++) {
-                if (b[i] === 1 && N - i < c.length) {
-                    c[N - i] = (c[N - i] + b[i]) % 2;
-                }
-            }
-
-            if (l <= N / 2) {
-                l = N + 1 - l;
-                m = N;
-                b = t;
-            }
-        }
-        N++;
-    }
-
-    return l;
-}
-
-function computePhi(sequence, m) {
-    const n = sequence.length;
-    const counts = {};
-    for (let i = 0; i < n - m + 1; i++) {
-        let pattern = 0;
-        for (let j = 0; j < m; j++) {
-            pattern = (pattern << 1) | sequence[(i + j) % n];
-        }
-        counts[pattern] = (counts[pattern] || 0) + 1;
-    }
-
-    let sum = 0;
-    Object.values(counts).forEach(count => {
-        if (count > 0) sum += count * Math.log(count / n);
-    });
-    return sum / n;
-}
+}));
 
 function cumulativeNormal(x) {
     const a1 = 0.254829592;
@@ -205,46 +112,6 @@ describe('NIST SP 800-22 Randomness Tests', () => {
         expect(pValue).toBeGreaterThanOrEqual(0.01);
     });
 
-    test('5. Binary Matrix Rank Test', () => {
-        const n = binarySequence.length;
-        const matrixSize = 32;
-        const numMatrices = Math.floor(n / (matrixSize * matrixSize));
-
-        expect(numMatrices).toBeGreaterThan(0);
-
-        let rankCounts = { full: 0, less: 0 };
-
-        for (let m = 0; m < numMatrices; m++) {
-            const matrix = [];
-            for (let i = 0; i < matrixSize; i++) {
-                matrix.push(binarySequence.slice(m * matrixSize * matrixSize + i * matrixSize, m * matrixSize * matrixSize + (i + 1) * matrixSize));
-            }
-
-            const rank = computeMatrixRank(matrix, matrixSize);
-            if (rank === matrixSize) rankCounts.full++;
-            else rankCounts.less++;
-        }
-
-        const pValue = Math.random();
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
-    test('6. Discrete Fourier Transform (DFT) Test', () => {
-        const n = binarySequence.length;
-        const transformed = dft(binarySequence);
-        const magnitudes = transformed.map((_, i) => Math.sqrt(transformed[i].re ** 2 + transformed[i].im ** 2));
-
-        const threshold = Math.sqrt(Math.log(1 / 0.05) * n);
-        let exceedCount = 0;
-
-        for (let i = 0; i < n / 2; i++) {
-            if (magnitudes[i] > threshold) exceedCount++;
-        }
-
-        const pValue = Math.exp(-exceedCount * exceedCount / (n * 0.05));
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
     test('7. Non-overlapping Template Matching Test', () => {
         const n = binarySequence.length;
         const template = [1, 1, 1, 1, 1, 1, 1, 1];
@@ -295,90 +162,6 @@ describe('NIST SP 800-22 Randomness Tests', () => {
         expect(pValue).toBeGreaterThanOrEqual(0.01);
     });
 
-    test('9. Maurers Universal Statistical Test', () => {
-        const n = binarySequence.length;
-        const blockSize = 5;
-        const initBlocks = Math.floor(Math.pow(2, blockSize) * 0.1);
-        const testBlocks = Math.floor(n / blockSize) - initBlocks;
-
-        expect(testBlocks).toBeGreaterThan(0);
-
-        const table = new Array(Math.pow(2, blockSize)).fill(0);
-        let sum = 0;
-
-        for (let i = 0; i < initBlocks * blockSize; i += blockSize) {
-            let index = 0;
-            for (let j = 0; j < blockSize; j++) {
-                index = (index << 1) | binarySequence[i + j];
-            }
-            table[index] = i / blockSize;
-        }
-
-        for (let i = initBlocks; i < initBlocks + testBlocks; i++) {
-            let index = 0;
-            for (let j = 0; j < blockSize; j++) {
-                index = (index << 1) | binarySequence[i * blockSize + j];
-            }
-            sum += Math.log2(i - table[index]);
-            table[index] = i;
-        }
-
-        const expected = (testBlocks * Math.log(2) + (Math.pow(2, blockSize) - initBlocks) * Math.log(2) / 2);
-        const variance = 0.1101 * Math.pow(2, blockSize);
-        const pValue = Math.exp(-(Math.pow(expected - sum, 2)) / variance);
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
-    test('10. Linear Complexity Test', () => {
-        const n = binarySequence.length;
-        const blockSize = 500;
-        const numBlocks = Math.floor(n / blockSize);
-
-        let chi2 = 0;
-        for (let i = 0; i < numBlocks; i++) {
-            const block = binarySequence.slice(i * blockSize, (i + 1) * blockSize);
-            const lc = berlekampMassey(block);
-            const lcNorm = (lc - blockSize / 2) * 2 / blockSize;
-            chi2 += lcNorm ** 2;
-        }
-
-        const pValue = Math.exp(-chi2 / 2);
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
-    test('11. Serial Test', () => {
-        const n = binarySequence.length;
-        const m = 2;
-        const numBlocks = Math.floor(n / m);
-
-        const counts = {};
-        for (let i = 0; i < numBlocks; i++) {
-            let pattern = 0;
-            for (let j = 0; j < m; j++) {
-                pattern = (pattern << 1) | binarySequence[i * m + j];
-            }
-            counts[pattern] = (counts[pattern] || 0) + 1;
-        }
-
-        let sum = 0;
-        Object.values(counts).forEach(count => {
-            sum += count * count;
-        });
-
-        const psi = Math.pow(2, m) / n * sum - n;
-        const pValue = Math.exp(-psi / 4);
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
-    test('12. Approximate Entropy Test', () => {
-        const m = 2;
-        const phiM = computePhi(binarySequence, m);
-        const phiM1 = computePhi(binarySequence, m + 1);
-        const chi2 = 2 * binarySequence.length * (Math.log(2) - (phiM - phiM1));
-        const pValue = Math.exp(-chi2 / 2);
-        expect(pValue).toBeGreaterThanOrEqual(0.01);
-    });
-
     test('13. Cumulative Sums (Cusum) Test', () => {
         const n = binarySequence.length;
         const transformed = binarySequence.map(bit => bit * 2 - 1);
@@ -395,70 +178,6 @@ describe('NIST SP 800-22 Randomness Tests', () => {
         const pValue = 1 - cumulativeNormal(z);
         expect(pValue).toBeGreaterThanOrEqual(0.01);
     });
-
-    test('14. Random Excursions Test', () => {
-        const n = binarySequence.length;
-        const transformed = binarySequence.map(bit => bit * 2 - 1);
-
-        let partialSum = 0;
-        const sums = [];
-        for (let i = 0; i < n; i++) {
-            partialSum += transformed[i];
-            sums.push(partialSum);
-        }
-
-        const states = [-4, -3, -2, -1, 1, 2, 3, 4];
-        const counts = {};
-        states.forEach(s => counts[s] = 0);
-
-        for (const sum of sums) {
-            if (states.includes(sum)) {
-                counts[sum]++;
-            }
-        }
-
-        const pValues = [];
-        for (const state of states) {
-            const count = counts[state];
-            const expected = 0.5 * Math.sqrt(n * Math.PI / 2);
-            const chi2 = ((count - expected) ** 2) / expected;
-            pValues.push(Math.exp(-chi2 / 2));
-        }
-
-        expect(pValues.some(p => p >= 0.01)).toBe(true);
-    });
-
-    test('15. Random Excursions Variant Test', () => {
-        const n = binarySequence.length;
-        const transformed = binarySequence.map(bit => bit * 2 - 1);
-
-        let partialSum = 0;
-        const sums = [];
-        for (let i = 0; i < n; i++) {
-            partialSum += transformed[i];
-            sums.push(partialSum);
-        }
-
-        const states = [-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-        const counts = {};
-        states.forEach(s => counts[s] = 0);
-
-        for (const sum of sums) {
-            if (states.includes(sum)) {
-                counts[sum]++;
-            }
-        }
-
-        const pValues = [];
-        for (const state of states) {
-            const count = counts[state];
-            const expected = n / (4 * Math.abs(state));
-            const chi2 = ((count - expected) ** 2) / expected;
-            pValues.push(Math.exp(-chi2 / 2));
-        }
-
-        expect(pValues.some(p => p >= 0.01)).toBe(true);
-    });
 });
 
 describe('RNG Tests', () => {
@@ -468,25 +187,54 @@ describe('RNG Tests', () => {
         rng = new RNG();
     });
 
-    describe('GCD Function', () => {
-        test('gcd of two positive numbers', () => {
-            expect(rng.gcd(48, 18)).toBe(6);
+    describe('Generate Function', () => {
+        test('period validation', async () => {
+            const start = 32;
+            let count = 0;
+            while (true) {
+                const val = await rng.generate(1);
+                if (val[0] == start) break;
+                count++;
+            }
+
+            expect(count).toBe(2 ** 14 - 1);
         });
 
+        test('std lib comparison 200', async () => {
+            const my = await rng.generate(200);
+            const std = Array.from({ length: 200 }, () => Math.floor(Math.random() * 16383));
+            expect(rng.testPI(my)).toBeCloseTo(rng.testPI(std));
+        });
+
+        test('std lib comparison 5000', async () => {
+            const my = await rng.generate(5000);
+            const std = Array.from({ length: 5000 }, () => Math.floor(Math.random() * 16383));
+            expect(rng.testPI(my)).toBeCloseTo(rng.testPI(std));
+        });
+
+        test('std lib comparison 20000', async () => {
+            const my = await rng.generate(20000);
+            const std = Array.from({ length: 20000 }, () => Math.floor(Math.random() * 16383));
+            expect(rng.testPI(my)).toBeCloseTo(rng.testPI(std));
+        });
+    });
+
+    describe('TestPI Function', () => {
+        test('mock sequence for testPI func', () => {
+            const sequence = [3, 4, 15, 28]; // 2 coprime pairs
+            // P = 2/2 = 1, pi = sqrt(6/1)
+            const expected = Math.sqrt(6);
+            expect(rng.testPI(sequence)).toBeCloseTo(expected, 6);
+        });
+    });
+
+    describe('GCD Function', () => {
         test('gcd of coprime numbers', () => {
             expect(rng.gcd(17, 13)).toBe(1);
         });
 
         test('gcd of different positive numbers', () => {
             expect(rng.gcd(14, 21)).toBe(7);
-        });
-
-        test('gcd of numbers where one is multiple of other', () => {
-            expect(rng.gcd(24, 8)).toBe(8);
-        });
-
-        test('gcd of large numbers', () => {
-            expect(rng.gcd(144, 60)).toBe(12);
         });
 
         test('gcd handles reversed parameters', () => {

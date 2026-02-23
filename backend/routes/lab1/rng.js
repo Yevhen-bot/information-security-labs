@@ -44,8 +44,7 @@ class RNG {
     testPI(sequence) {
         let coprimeCount = 0;
 
-        for (let i = 0; i < sequence.length; i += 2) {
-            if (i == sequence.length - 1) break;
+        for (let i = 0; i < sequence.length - 1; i += 2) {
             const a = sequence[i];
             const b = sequence[i + 1];
             if (this.gcd(a, b) === 1) {

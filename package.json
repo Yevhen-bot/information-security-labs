@@ -1,10 +1,11 @@
 {
-    "name": "my-labs-monorepo",
+    "name": "information-security-labs",
     "version": "1.0.0",
     "scripts": {
         "start:back": "cd backend && npm run dev",
         "start:front": "cd frontend && npm run dev",
-        "dev": "concurrently \"npm run start:back\" \"npm run start:front\""
+        "dev": "concurrently \"npm run start:back\" \"npm run start:front\"",
+        "test": "cd backend && npm run test"
     },
     "devDependencies": {
         "concurrently": "^9.2.1"
