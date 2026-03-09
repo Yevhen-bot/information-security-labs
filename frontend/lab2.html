@@ -1,20 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна 2</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна 2 - MD5 Хешування</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
     <div class="container">
-        <div class="lab-container">
-            <div class="lab-header">
-                <h1>Лабораторна 2</h1>
-                <a href="/" class="back-btn">Назад</a>
-            </div>
-            <p>Лабораторна робота 2 знаходиться в розробці...</p>
+      <div class="lab-container">
+        <div class="lab-header">
+          <h1>Лабораторна 2: MD5</h1>
+          <a href="/" class="back-btn">Назад</a>
         </div>
+
+        <div class="custom-radio-group">
+          <label class="custom-radio">
+            <input
+              type="radio"
+              name="inputType"
+              id="inputTypeText"
+              value="text"
+              checked
+            />
+            <span class="radio-indicator"></span>
+            <span class="radio-label">Текст</span>
+          </label>
+          <label class="custom-radio">
+            <input
+              type="radio"
+              name="inputType"
+              id="inputTypeFile"
+              value="file"
+            />
+            <span class="radio-indicator"></span>
+            <span class="radio-label">Файл</span>
+          </label>
+        </div>
+
+        <div id="textInputSection" class="input-mode-section active">
+          <section class="lab-section">
+            <h2>Хешування тексту</h2>
+            <div class="input-group">
+              <label for="textInput">Введіть рядок для хешування:</label>
+              <textarea
+                id="textInput"
+                rows="3"
+                placeholder="Наприклад: message digest"
+              ></textarea>
+            </div>
+            <div class="btn-group" style="justify-content: flex-start">
+              <button id="btnHashText" class="action-btn">Обчислити MD5</button>
+            </div>
+            <div class="result-group">
+              <label for="textHashResult">Результат:</label>
+              <input
+                type="text"
+                id="textHashResult"
+                readonly
+                placeholder="Хеш з'явиться тут..."
+              />
+              <button id="btnSaveTextHash" class="action-btn copy-btn">
+                Зберегти
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div id="fileInputSection" class="input-mode-section">
+          <section class="lab-section">
+            <h2>Хешування файлу</h2>
+            <p class="note">
+              Підтримується обробка файлів великого розміру (читання по 2MB
+              частинами).
+            </p>
+            <div class="input-group">
+              <label for="fileInput">Оберіть файл:</label>
+              <input type="file" id="fileInput" />
+            </div>
+            <div class="btn-group" style="justify-content: flex-start">
+              <button id="btnHashFile" class="action-btn">Обчислити MD5</button>
+            </div>
+
+            <div
+              class="input-group"
+              id="progressContainer"
+              style="display: none; margin-top: 15px"
+            >
+              <label for="fileProgress">Прогрес читання файлу:</label>
+              <progress id="fileProgress" value="0" max="100"></progress>
+              <span id="progressText">0%</span>
+            </div>
+
+            <div class="result-group">
+              <label for="fileHashResult">Результат:</label>
+              <input
+                type="text"
+                id="fileHashResult"
+                readonly
+                placeholder="Хеш файлу..."
+              />
+              <button id="btnSaveFileHash" class="action-btn copy-btn">
+                Зберегти
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section class="lab-section">
+          <h2>Перевірка цілісності файлу</h2>
+          <div class="input-group">
+            <label for="checkFileInput">Оберіть файл для перевірки:</label>
+            <input type="file" id="checkFileInput" />
+          </div>
+          <div class="input-group">
+            <label for="expectedHashInput">Введіть еталонний MD5:</label>
+            <input
+              type="text"
+              id="expectedHashInput"
+              placeholder="Вставте HEX-рядок сюди..."
+            />
+          </div>
+          <div class="input-group">
+            <label for="expectedHashFile">Або завантажте файл з хешем:</label>
+            <input type="file" id="expectedHashFile" accept=".txt,.md5" />
+          </div>
+          <div class="btn-group" style="justify-content: flex-start">
+            <button id="btnCheckIntegrity" class="action-btn">
+              Перевірити цілісність
+            </button>
+          </div>
+          <div class="result-group">
+            <strong>Статус: </strong>
+            <span id="integrityResultText">Очікування...</span>
+          </div>
+        </section>
+      </div>
     </div>
-</body>
+
+    <script type="module" src="/js/lab2.js"></script>
+  </body>
 </html>
