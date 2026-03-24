@@ -3,18 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна 3</title>
+    <title>Лабораторна 3 - RC5-CBC-Pad</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <div class="container">
         <div class="lab-container">
             <div class="lab-header">
-                <h1>Лабораторна 3</h1>
+                <h1>Лабораторна 3 - RC5-CBC-Pad</h1>
                 <a href="/" class="back-btn">Назад</a>
             </div>
-            <p>Лабораторна робота 3 знаходиться в розробці...</p>
+
+            <div class="tabs">
+                <button id="cipherTab" class="tab-btn active">Шифрування</button>
+                <button id="decipherTab" class="tab-btn">Розшифрування</button>
+            </div>
+
+            <div id="cipherSection" class="tab-content active">
+                <div class="input-group">
+                    <label for="cipherFile">Оберіть файл:</label>
+                    <input type="file" id="cipherFile" />
+                </div>
+
+                <div class="input-group">
+                    <label for="cipherPassword">Введіть пароль:</label>
+                    <input type="password" id="cipherPassword" placeholder="Пароль для шифрування" />
+                </div>
+
+                <button id="cipherBtn" class="action-btn">Зашифрувати</button>
+                
+                <div id="cipherProgress" class="progress" style="display: none;">
+                    <div class="progress-bar"></div>
+                </div>
+
+                <div id="cipherResult" class="result"></div>
+            </div>
+
+            <div id="decipherSection" class="tab-content">
+                <div class="input-group">
+                    <label for="decipherFile">Оберіть зашифрований файл:</label>
+                    <input type="file" id="decipherFile" />
+                </div>
+
+                <div class="input-group">
+                    <label for="decipherPassword">Введіть пароль:</label>
+                    <input type="password" id="decipherPassword" placeholder="Пароль для розшифрування" />
+                </div>
+
+                <button id="decipherBtn" class="action-btn">Розшифрувати</button>
+                
+                <div id="decipherProgress" class="progress" style="display: none;">
+                    <div class="progress-bar"></div>
+                </div>
+
+                <div id="decipherResult" class="result"></div>
+            </div>
         </div>
     </div>
+
+    <script type="module" src="/js/lab3.js"></script>
 </body>
 </html>
