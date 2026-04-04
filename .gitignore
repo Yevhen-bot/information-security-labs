@@ -159,3 +159,5 @@ dist
 
 # logging random nums
 *.txt
+
+keys/

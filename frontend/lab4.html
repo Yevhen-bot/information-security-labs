@@ -1,20 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна 4</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна 4 - RSA</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
     <div class="container">
-        <div class="lab-container">
-            <div class="lab-header">
-                <h1>Лабораторна 4</h1>
-                <a href="/" class="back-btn">Назад</a>
-            </div>
-            <p>Лабораторна робота 4 знаходиться в розробці...</p>
+      <div class="lab-container">
+        <div class="lab-header">
+          <h1>Лабораторна 4 - RSA</h1>
+          <a href="/" class="back-btn">Назад</a>
         </div>
+
+        <div class="tabs">
+          <button id="keysTab" class="tab-btn active">Ключі</button>
+          <button id="cipherTab" class="tab-btn">Шифрування</button>
+          <button id="decipherTab" class="tab-btn">Розшифрування</button>
+          <button id="compareTab" class="tab-btn">Порівняння</button>
+        </div>
+
+        <div id="keysSection" class="tab-content active">
+          <div class="lab-section">
+            <h2>Згенерувати ключі</h2>
+            <button id="generateKeysBtn" class="action-btn">
+              Згенерувати та завантажити
+            </button>
+            <div id="generateKeysResult" class="result"></div>
+          </div>
+
+          <div class="lab-section" style="margin-top: 30px">
+            <h2>Завантажити ключі на сервер</h2>
+            <div class="input-group">
+              <label for="uploadPublicKey">Публічний ключ (.pem):</label>
+              <input type="file" id="uploadPublicKey" accept=".pem" />
+            </div>
+            <div class="input-group">
+              <label for="uploadPrivateKey">Приватний ключ (.pem):</label>
+              <input type="file" id="uploadPrivateKey" accept=".pem" />
+            </div>
+            <button id="uploadKeysBtn" class="action-btn">
+              Завантажити ключі
+            </button>
+            <div id="uploadKeysResult" class="result"></div>
+          </div>
+        </div>
+
+        <div id="cipherSection" class="tab-content">
+          <div class="input-group">
+            <label for="cipherFile">Оберіть файл:</label>
+            <input type="file" id="cipherFile" />
+          </div>
+
+          <div class="input-group">
+            <label for="cipherPublicKey">Публічний ключ (необов'язково):</label>
+            <input type="file" id="cipherPublicKey" accept=".pem" />
+          </div>
+
+          <button id="cipherBtn" class="action-btn">Зашифрувати (RSA)</button>
+
+          <div id="cipherProgress" class="progress" style="display: none">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div id="cipherResult" class="result"></div>
+        </div>
+
+        <div id="decipherSection" class="tab-content">
+          <div class="input-group">
+            <label for="decipherFile"
+              >Оберіть зашифрований файл (.rsa.json):</label
+            >
+            <input type="file" id="decipherFile" />
+          </div>
+
+          <div class="input-group">
+            <label for="decipherPrivateKey"
+              >Приватний ключ (необов'язково):</label
+            >
+            <input type="file" id="decipherPrivateKey" accept=".pem" />
+          </div>
+
+          <button id="decipherBtn" class="action-btn">
+            Розшифрувати (RSA)
+          </button>
+
+          <div id="decipherProgress" class="progress" style="display: none">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div id="decipherResult" class="result"></div>
+        </div>
+
+        <div id="compareSection" class="tab-content">
+          <div class="input-group">
+            <label for="compareFile">Оберіть файл:</label>
+            <input type="file" id="compareFile" />
+          </div>
+
+          <div class="input-group">
+            <label for="comparePassword">Пароль RC5:</label>
+            <input
+              type="password"
+              id="comparePassword"
+              placeholder="Пароль для RC5"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="comparePublicKey"
+              >Публічний ключ RSA (необов'язково):</label
+            >
+            <input type="file" id="comparePublicKey" accept=".pem" />
+          </div>
+
+          <div class="input-group">
+            <label for="comparePrivateKey"
+              >Приватний ключ RSA (необов'язково):</label
+            >
+            <input type="file" id="comparePrivateKey" accept=".pem" />
+          </div>
+
+          <button id="compareBtn" class="action-btn">
+            Запустити порівняння
+          </button>
+
+          <div id="compareProgress" class="progress" style="display: none">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div id="compareResult" class="result"></div>
+        </div>
+      </div>
     </div>
-</body>
+
+    <script type="module" src="/js/lab4.js"></script>
+  </body>
 </html>
