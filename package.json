@@ -8,6 +8,15 @@
     "test": "cd backend && npm run test",
     "lint": "eslint ."
   },
+  "jest": {
+    "collectCoverageFrom": [
+      "**/*.js",
+      "!**/test.js",
+      "!frontend/**",
+      "!node_modules/**",
+      "!coverage/**"
+    ]
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "concurrently": "^9.2.1",

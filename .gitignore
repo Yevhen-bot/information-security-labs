@@ -161,3 +161,4 @@ dist
 *.txt
 
 keys/
+.scannerwork/
