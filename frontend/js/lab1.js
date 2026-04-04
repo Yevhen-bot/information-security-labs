@@ -54,7 +54,7 @@ function copyToClipboard() {
     const text = currentData.join(' ');
     navigator.clipboard.writeText(text).then(() => {
         alert('Скопійовано в буфер обміну');
-    }).catch(err => {
+    }).catch(() => {
         alert('Помилка при копіюванні');
     });
 }

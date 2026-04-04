@@ -15,6 +15,16 @@ describe("RC5", () => {
   });
 
   describe("Instance Methods", () => {
+    test("constructor with default params", () => {
+      const rc5 = new RC5();
+      expect(rc5.getBlockSize()).toBe(8);
+    });
+
+    test("constructor with custom params", () => {
+      const rc5 = new RC5(16, 4, 16);
+      expect(rc5.getBlockSize()).toBe(4);
+    });
+
     test("getBlockSize returns 8", () => {
       const rc5 = new RC5(32, 8, 32);
       expect(rc5.getBlockSize()).toBe(8);
@@ -202,6 +212,28 @@ describe("RC5", () => {
       const passphrase = "mypassword123";
       const encrypted = await encryptBuffer(plaintext, passphrase);
       await expect(decryptBuffer(encrypted, "wrongpassword")).resolves.not.toThrow();
+    });
+
+    test("decryptBuffer throws with too-short buffer", async () => {
+      const tooShort = Buffer.from([0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06]);
+      await expect(decryptBuffer(tooShort, "password")).rejects.toThrow("Invalid encrypted file");
+    });
+
+    test("unpad returns data as-is for padLen 0", () => {
+      const data = Buffer.from("test");
+      data[data.length - 1] = 0;
+      expect(unpad(data)).toEqual(data);
+    });
+
+    test("unpad returns data as-is for padLen > 8", () => {
+      const data = Buffer.from("test");
+      data[data.length - 1] = 10;
+      expect(unpad(data)).toEqual(data);
+    });
+
+    test("unpad handles empty buffer", () => {
+      const empty = Buffer.alloc(0);
+      expect(unpad(empty)).toEqual(empty);
     });
   });
 

@@ -162,11 +162,11 @@ router.post("/compare", async (req, res) => {
     results.rc5EncryptTime = Number(performance.now() - startRC5Encrypt);
 
     const startRSADecrypt = performance.now();
-    const rsaDecrypted = decryptChunked(rsaEncrypted, keys.privateKey);
+    decryptChunked(rsaEncrypted, keys.privateKey);
     results.rsaDecryptTime = Number(performance.now() - startRSADecrypt);
 
     const startRC5Decrypt = performance.now();
-    const rc5Decrypted = await decryptRC5(rc5Encrypted, password);
+    await decryptRC5(rc5Encrypted, password);
     results.rc5DecryptTime = Number(performance.now() - startRC5Decrypt);
 
     res.json({

@@ -2,7 +2,7 @@ const MD5 = require("../lab2/md5");
 const RNG = require("../lab1/rng");
 
 class RC5 {
-  #w = 32;
+  //   #w = 32;
   #r = 8;
   #b = 32;
   #bb = 8; // #w*2/8
@@ -12,7 +12,7 @@ class RC5 {
   #t;
 
   constructor(w = 32, r = 8, b = 32) {
-    this.#w = w;
+    // this.#w = w;
     this.#r = r;
     this.#b = b;
     this.#bb = (2 * w) / 8;

@@ -181,7 +181,9 @@ document.addEventListener("DOMContentLoaded", function () {
       try {
         payload = JSON.parse(fileText);
       } catch (e) {
-        throw new Error("Невірний формат файлу. Очікується .rsa.json");
+        throw new Error("Невірний формат файлу. Очікується .rsa.json", {
+          cause: e,
+        });
       }
 
       if (!payload.encryptedData) {

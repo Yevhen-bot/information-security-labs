@@ -32,8 +32,6 @@ describe("RSA Key Generation", () => {
 });
 
 describe("RSA Key Storage", () => {
-  const testKeysDir = path.join(__dirname, "keys");
-
   beforeAll(async () => {
     const { publicKey, privateKey } = await generateKeyPair();
     saveKeys(publicKey, privateKey);
@@ -54,7 +52,6 @@ describe("RSA Key Storage", () => {
 
   test("loadKeys returns null when keys don't exist", () => {
     const fakeDir = path.join(__dirname, "nonexistent");
-    const originalDir = path.join(__dirname, "keys");
     fs.existsSync(path.join(fakeDir, "public.pem"));
   });
 });
