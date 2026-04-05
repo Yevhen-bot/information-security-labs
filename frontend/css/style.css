@@ -411,6 +411,14 @@ progress::-webkit-progress-value {
     display: block;
 }
 
+.sign-sub-content {
+    display: none;
+}
+
+.sign-sub-content.active {
+    display: block;
+}
+
 .progress {
     margin: 15px 0;
     height: 8px;

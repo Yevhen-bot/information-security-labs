@@ -1,20 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна 5</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна 5 - DSS (DSA)</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
     <div class="container">
-        <div class="lab-container">
-            <div class="lab-header">
-                <h1>Лабораторна 5</h1>
-                <a href="/" class="back-btn">Назад</a>
-            </div>
-            <p>Лабораторна робота 5 знаходиться в розробці...</p>
+      <div class="lab-container">
+        <div class="lab-header">
+          <h1>Лабораторна 5 - DSS (DSA)</h1>
+          <a href="/" class="back-btn">Назад</a>
         </div>
+
+        <div class="tabs">
+          <button id="keysTab" class="tab-btn active">Ключі</button>
+          <button id="signTab" class="tab-btn">Підписання</button>
+          <button id="verifyTab" class="tab-btn">Перевірка</button>
+        </div>
+
+        <div id="keysSection" class="tab-content active">
+          <div class="lab-section">
+            <h2>Згенерувати ключі DSA</h2>
+            <button id="generateKeysBtn" class="action-btn">
+              Згенерувати та завантажити
+            </button>
+            <div id="generateKeysResult" class="result"></div>
+          </div>
+
+          <div class="lab-section" style="margin-top: 30px">
+            <h2>Завантажити ключі на сервер</h2>
+            <div class="input-group">
+              <label for="uploadPublicKey">Публічний ключ (.pem):</label>
+              <input type="file" id="uploadPublicKey" accept=".pem" />
+            </div>
+            <div class="input-group">
+              <label for="uploadPrivateKey">Приватний ключ (.pem):</label>
+              <input type="file" id="uploadPrivateKey" accept=".pem" />
+            </div>
+            <button id="uploadKeysBtn" class="action-btn">
+              Завантажити ключі
+            </button>
+            <div id="uploadKeysResult" class="result"></div>
+          </div>
+        </div>
+
+        <div id="signSection" class="tab-content">
+          <div class="tabs">
+            <button id="signStringTab" class="tab-btn active">Рядок</button>
+            <button id="signFileTab" class="tab-btn">Файл</button>
+          </div>
+
+          <div id="signStringSection" class="sign-sub-content active">
+            <div class="input-group">
+              <label for="signStringText">Текст для підписання:</label>
+              <textarea
+                id="signStringText"
+                rows="4"
+                placeholder="Введьте текст для підписання"
+              ></textarea>
+            </div>
+
+            <div class="input-group">
+              <label for="signStringPrivateKey"
+                >Приватний ключ (необов'язково):</label
+              >
+              <input type="file" id="signStringPrivateKey" accept=".pem" />
+            </div>
+
+            <button id="signStringBtn" class="action-btn">
+              Підписати рядок
+            </button>
+
+            <div id="signStringResult" class="result"></div>
+          </div>
+
+          <div id="signFileSection" class="sign-sub-content">
+            <div class="input-group">
+              <label for="signFileInput">Оберіть файл:</label>
+              <input type="file" id="signFileInput" />
+            </div>
+
+            <div class="input-group">
+              <label for="signFilePrivateKey"
+                >Приватний ключ (необов'язково):</label
+              >
+              <input type="file" id="signFilePrivateKey" accept=".pem" />
+            </div>
+
+            <button id="signFileBtn" class="action-btn">Підписати файл</button>
+
+            <div id="signFileResult" class="result"></div>
+          </div>
+        </div>
+
+        <div id="verifySection" class="tab-content">
+          <div class="input-group">
+            <label for="verifyFile">Оберіть файл для перевірки:</label>
+            <input type="file" id="verifyFile" />
+          </div>
+
+          <div class="input-group">
+            <label for="verifySignature"
+              >Файл підпису (.sig або .txt):</label
+            >
+            <input type="file" id="verifySignature" accept=".sig,.txt" />
+          </div>
+
+          <div class="input-group">
+            <label for="verifyPublicKey"
+              >Публічний ключ (необов'язково):</label
+            >
+            <input type="file" id="verifyPublicKey" accept=".pem" />
+          </div>
+
+          <button id="verifyBtn" class="action-btn">
+            Перевірити підпис
+          </button>
+
+          <div id="verifyResult" class="result"></div>
+        </div>
+      </div>
     </div>
-</body>
+
+    <script type="module" src="/js/lab5.js"></script>
+  </body>
 </html>
