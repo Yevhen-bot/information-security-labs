@@ -5,7 +5,7 @@ const { encryptBuffer, decryptBuffer } = require("./rc5");
 router.post("/cipher", async (req, res) => {
   try {
     console.log("Cipher request received");
-    
+
     const { file: fileBase64, password, filename } = req.body;
 
     if (!fileBase64) {
@@ -26,7 +26,7 @@ router.post("/cipher", async (req, res) => {
 
     res.json({
       file: resultBase64,
-      filename: `encrypted_${filename || "file"}.rc5`
+      filename: `encrypted_${filename || "file"}.rc5`,
     });
   } catch (error) {
     console.error("Cipher error:", error);
@@ -55,7 +55,7 @@ router.post("/decipher", async (req, res) => {
 
     res.json({
       file: resultBase64,
-      filename: originalName
+      filename: originalName,
     });
   } catch (error) {
     console.error("Decipher error:", error);

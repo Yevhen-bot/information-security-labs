@@ -1,6 +1,6 @@
-const crypto = require("crypto");
-const fs = require("fs");
-const path = require("path");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const KEYS_DIR = path.join(__dirname, "keys");
 const KEY_SIZE = 2048;
@@ -30,7 +30,7 @@ function generateKeyPair() {
       (err, publicKey, privateKey) => {
         if (err) reject(err);
         else resolve({ publicKey, privateKey });
-      }
+      },
     );
   });
 }
@@ -79,9 +79,7 @@ function signFile(filePath, privateKey) {
   return new Promise((resolve, reject) => {
     try {
       const fileBuffer = fs.readFileSync(filePath);
-      signData(fileBuffer, privateKey)
-        .then(resolve)
-        .catch(reject);
+      signData(fileBuffer, privateKey).then(resolve).catch(reject);
     } catch (err) {
       reject(err);
     }

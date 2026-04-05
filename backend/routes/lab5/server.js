@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 const {
   generateKeyPair,
   saveKeys,
@@ -155,9 +155,7 @@ router.post("/verify", async (req, res) => {
 
     res.json({
       valid: isValid,
-      message: isValid
-        ? "Signature is VALID"
-        : "Signature is INVALID",
+      message: isValid ? "Signature is VALID" : "Signature is INVALID",
     });
   } catch (error) {
     console.error("Verify error:", error);

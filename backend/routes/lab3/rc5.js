@@ -169,9 +169,9 @@ function deriveKey(passphrase) {
   const key = Buffer.alloc(32);
   for (let i = 0; i < 32; i++) {
     const h1ByteIdx = i % 16;
-    const h1Byte = parseInt(h1.substr(h1ByteIdx * 2, 2), 16);
+    const h1Byte = Number.parseInt(h1.substr(h1ByteIdx * 2, 2), 16);
     const h2ByteIdx = i % 16;
-    const h2Byte = parseInt(h2.substr(h2ByteIdx * 2, 2), 16);
+    const h2Byte = Number.parseInt(h2.substr(h2ByteIdx * 2, 2), 16);
     if (i < 16) {
       key[i] = h2Byte;
     } else {

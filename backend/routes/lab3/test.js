@@ -1,4 +1,12 @@
-const { RC5, encryptBuffer, decryptBuffer, deriveKey, pad, unpad, generateIV } = require("./rc5");
+const {
+  RC5,
+  encryptBuffer,
+  decryptBuffer,
+  deriveKey,
+  pad,
+  unpad,
+  generateIV,
+} = require("./rc5");
 const RNG = require("../lab1/rng");
 const fs = require("fs");
 const path = require("path");
@@ -6,11 +14,11 @@ const path = require("path");
 describe("RC5", () => {
   describe("Static Methods", () => {
     test("leftRotate rotates correctly", () => {
-      expect(RC5.leftRotate(0xFFFFFFFF, 4)).toBe(0xFFFFFFFF);
+      expect(RC5.leftRotate(0xffffffff, 4)).toBe(0xffffffff);
     });
 
     test("rightRotate rotates correctly", () => {
-      expect(RC5.rightRotate(0xFFFFFFFF, 4)).toBe(0xFFFFFFFF);
+      expect(RC5.rightRotate(0xffffffff, 4)).toBe(0xffffffff);
     });
   });
 
@@ -34,7 +42,9 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x00);
       rc5.setKey(key);
-      const plaintext = new Uint8Array([0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77]);
+      const plaintext = new Uint8Array([
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+      ]);
       const encrypted = rc5.encryptBlock(plaintext);
       expect(encrypted.length).toBe(8);
     });
@@ -43,7 +53,9 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x00);
       rc5.setKey(key);
-      const plaintext = new Uint8Array([0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77]);
+      const plaintext = new Uint8Array([
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+      ]);
       const encrypted = rc5.encryptBlock(plaintext);
       const decrypted = rc5.decryptBlock(encrypted);
       expect(decrypted).toEqual(plaintext);
@@ -53,7 +65,9 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x00);
       rc5.setKey(key);
-      const plaintext = new Uint8Array([0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77]);
+      const plaintext = new Uint8Array([
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+      ]);
       const encrypted = rc5.encryptBlock(plaintext);
       expect(encrypted).not.toEqual(plaintext);
     });
@@ -62,9 +76,11 @@ describe("RC5", () => {
   describe("ECB Mode", () => {
     test("ECB encrypt/decrypt recovers original", () => {
       const rc5 = new RC5(32, 8, 32);
-      const key = Buffer.alloc(32).fill(0xAA);
+      const key = Buffer.alloc(32).fill(0xaa);
       rc5.setKey(key);
-      const block = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08]);
+      const block = new Uint8Array([
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+      ]);
       const encrypted = rc5.encryptECB(block);
       const decrypted = rc5.decryptECB(encrypted);
       expect(decrypted).toEqual(block);
@@ -76,10 +92,12 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x55);
       rc5.setKey(key);
-      const iv = new Uint8Array([0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]);
+      const iv = new Uint8Array([
+        0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0,
+      ]);
       const plaintext = new Uint8Array([
-        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
-        0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb,
+        0xcc, 0xdd, 0xee, 0xff,
       ]);
       const encrypted = rc5.encryptCBC(plaintext, iv);
       expect(encrypted.length).toBe(plaintext.length);
@@ -89,10 +107,12 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x55);
       rc5.setKey(key);
-      const iv = new Uint8Array([0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]);
+      const iv = new Uint8Array([
+        0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0,
+      ]);
       const plaintext = new Uint8Array([
-        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
-        0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb,
+        0xcc, 0xdd, 0xee, 0xff,
       ]);
       const encrypted = rc5.encryptCBC(plaintext, iv);
       const decrypted = rc5.decryptCBC(encrypted, iv);
@@ -103,8 +123,12 @@ describe("RC5", () => {
       const rc5 = new RC5(32, 8, 32);
       const key = Buffer.alloc(32).fill(0x55);
       rc5.setKey(key);
-      const iv = new Uint8Array([0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0]);
-      const singleBlock = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08]);
+      const iv = new Uint8Array([
+        0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0,
+      ]);
+      const singleBlock = new Uint8Array([
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+      ]);
       const encSingle = rc5.encryptCBC(singleBlock, iv);
       const decSingle = rc5.decryptCBC(encSingle, iv);
       expect(decSingle).toEqual(singleBlock);
@@ -211,12 +235,16 @@ describe("RC5", () => {
       const plaintext = Buffer.from("Hello, World!");
       const passphrase = "mypassword123";
       const encrypted = await encryptBuffer(plaintext, passphrase);
-      await expect(decryptBuffer(encrypted, "wrongpassword")).resolves.not.toThrow();
+      await expect(
+        decryptBuffer(encrypted, "wrongpassword"),
+      ).resolves.not.toThrow();
     });
 
     test("decryptBuffer throws with too-short buffer", async () => {
       const tooShort = Buffer.from([0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06]);
-      await expect(decryptBuffer(tooShort, "password")).rejects.toThrow("Invalid encrypted file");
+      await expect(decryptBuffer(tooShort, "password")).rejects.toThrow(
+        "Invalid encrypted file",
+      );
     });
 
     test("unpad returns data as-is for padLen 0", () => {

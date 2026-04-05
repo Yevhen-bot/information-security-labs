@@ -1,8 +1,12 @@
 const API_URL = "http://localhost:5000/api/lab5";
 
 document.addEventListener("DOMContentLoaded", function () {
-  const mainTabs = document.querySelectorAll(".lab-container > .tabs > .tab-btn");
-  const mainContents = document.querySelectorAll(".lab-container > .tab-content");
+  const mainTabs = document.querySelectorAll(
+    ".lab-container > .tabs > .tab-btn",
+  );
+  const mainContents = document.querySelectorAll(
+    ".lab-container > .tab-content",
+  );
 
   mainTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -14,8 +18,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const signSubTabs = document.querySelectorAll("#signSection .tabs > .tab-btn");
-  const signSubContents = document.querySelectorAll("#signSection .sign-sub-content");
+  const signSubTabs = document.querySelectorAll(
+    "#signSection .tabs > .tab-btn",
+  );
+  const signSubContents = document.querySelectorAll(
+    "#signSection .sign-sub-content",
+  );
 
   signSubTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
