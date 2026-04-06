@@ -1,15 +1,11 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { saveKeys, loadKeys } = require("../shared/keyUtils");
 
 const KEYS_DIR = path.join(__dirname, "keys");
-const KEY_SIZE = 2048;
 
-function ensureKeysDir() {
-  if (!fs.existsSync(KEYS_DIR)) {
-    fs.mkdirSync(KEYS_DIR, { recursive: true });
-  }
-}
+const KEY_SIZE = 2048;
 
 function generateKeyPair() {
   return new Promise((resolve, reject) => {
@@ -33,27 +29,6 @@ function generateKeyPair() {
       },
     );
   });
-}
-
-function saveKeys(publicKey, privateKey) {
-  ensureKeysDir();
-  fs.writeFileSync(path.join(KEYS_DIR, "public.pem"), publicKey);
-  fs.writeFileSync(path.join(KEYS_DIR, "private.pem"), privateKey);
-}
-
-function loadKeys() {
-  ensureKeysDir();
-  const publicKeyPath = path.join(KEYS_DIR, "public.pem");
-  const privateKeyPath = path.join(KEYS_DIR, "private.pem");
-
-  if (!fs.existsSync(publicKeyPath) || !fs.existsSync(privateKeyPath)) {
-    return null;
-  }
-
-  return {
-    publicKey: fs.readFileSync(publicKeyPath, "utf8"),
-    privateKey: fs.readFileSync(privateKeyPath, "utf8"),
-  };
 }
 
 function signData(dataBuffer, privateKey) {
@@ -117,8 +92,9 @@ function verifyFile(filePath, hexSignature, publicKey) {
 
 module.exports = {
   generateKeyPair,
-  saveKeys,
-  loadKeys,
+  saveKeys: (publicKey, privateKey) =>
+    saveKeys(KEYS_DIR, publicKey, privateKey),
+  loadKeys: () => loadKeys(KEYS_DIR),
   signData,
   signString,
   signFile,

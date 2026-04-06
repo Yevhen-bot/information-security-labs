@@ -6,7 +6,8 @@
     "start:front": "cd frontend && npm run dev",
     "dev": "concurrently \"npm run start:back\" \"npm run start:front\"",
     "test": "cd backend && npm run test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "sonar": "npm run test && dotenv -- sonar"
   },
   "jest": {
     "collectCoverageFrom": [
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "concurrently": "^9.2.1",
+    "dotenv-cli": "^11.0.0",
     "eslint": "^10.2.0",
     "globals": "^17.4.0"
   },

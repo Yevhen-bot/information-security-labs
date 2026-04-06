@@ -1,9 +1,9 @@
 const express = require("express");
 const router = express.Router();
+const { loadKeys } = require("../shared/keyUtils");
 const {
   generateKeyPair,
   saveKeys,
-  loadKeys,
   encryptChunked,
   decryptChunked,
 } = require("./rsa");

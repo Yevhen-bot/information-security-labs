@@ -1,6 +1,6 @@
-const crypto = require("crypto");
-const fs = require("fs");
-const path = require("path");
+const crypto = require("node:crypto");
+const path = require("node:path");
+const { saveKeys, loadKeys } = require("../shared/keyUtils");
 
 const KEYS_DIR = path.join(__dirname, "keys");
 
@@ -9,12 +9,6 @@ const KEY_BYTES = KEY_SIZE / 8;
 const OAEP_HASH = "sha256";
 const CHUNK_SIZE = KEY_BYTES - 2 * 32 - 2;
 const ENCRYPTED_BLOCK_SIZE = KEY_BYTES;
-
-function ensureKeysDir() {
-  if (!fs.existsSync(KEYS_DIR)) {
-    fs.mkdirSync(KEYS_DIR, { recursive: true });
-  }
-}
 
 function generateKeyPair() {
   return new Promise((resolve, reject) => {
@@ -37,27 +31,6 @@ function generateKeyPair() {
       },
     );
   });
-}
-
-function saveKeys(publicKey, privateKey) {
-  ensureKeysDir();
-  fs.writeFileSync(path.join(KEYS_DIR, "public.pem"), publicKey);
-  fs.writeFileSync(path.join(KEYS_DIR, "private.pem"), privateKey);
-}
-
-function loadKeys() {
-  ensureKeysDir();
-  const publicKeyPath = path.join(KEYS_DIR, "public.pem");
-  const privateKeyPath = path.join(KEYS_DIR, "private.pem");
-
-  if (!fs.existsSync(publicKeyPath) || !fs.existsSync(privateKeyPath)) {
-    return null;
-  }
-
-  return {
-    publicKey: fs.readFileSync(publicKeyPath, "utf8"),
-    privateKey: fs.readFileSync(privateKeyPath, "utf8"),
-  };
 }
 
 function encryptPureRSA(plaintextBuffer, publicKey) {
@@ -122,8 +95,9 @@ function decryptChunked(encryptedPayload, privateKey) {
 
 module.exports = {
   generateKeyPair,
-  saveKeys,
-  loadKeys,
+  saveKeys: (publicKey, privateKey) =>
+    saveKeys(KEYS_DIR, publicKey, privateKey),
+  loadKeys: () => loadKeys(KEYS_DIR),
   encryptChunked,
   decryptChunked,
 };
